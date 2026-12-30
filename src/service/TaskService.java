@@ -15,6 +15,23 @@ public class TaskService {
 
     //metodo para criar TASK
     public TaskDTO createTask(TaskDTO input) {
+        Task task = getTask(input);
+
+        //salva o objeto TASK criado acima dentro da arraylist da classe TaskRepository
+        Task savedTask = taskRepository.saveTask(task);
+
+        //retorna os valores para a quem fez a requisição
+        return new TaskDTO(
+                task.getId(),
+                task.getTittle(),
+                task.getDescription(),
+                task.getStatus()
+        );
+
+    }
+
+    //metodo de verificação isolado
+    private static Task getTask(TaskDTO input) {
         String tittle = input.getTittle();
         String description = input.getDescription();
 
@@ -26,21 +43,11 @@ public class TaskService {
             throw new IllegalArgumentException("A descrição não pode ser vazia");
         }
 
+        //instancia classe com as informações da variavel INPUT
         Task task = new Task(
-                tittle.trim(),
-                description.trim()
+                tittle,
+                description
         );
-
-
-        Task savedTask = taskRepository.saveTask(task);
-
-        //retorna os valores para a quem fez a requisição
-        return new TaskDTO(
-                task.getId(),
-                task.getTittle(),
-                task.getDescription(),
-                task.getStatus()
-        );
-
+        return task;
     }
 }
